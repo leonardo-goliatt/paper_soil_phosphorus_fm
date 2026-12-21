@@ -1,0 +1,163 @@
+{
+  "source_doi": "10.1594/PANGAEA.883611",
+  "descriptor_doi": "10.1038/sdata.2018.166",
+  "raw_file": "data/raw/phosphorus_883611.csv",
+  "raw_sha256": "37693d56fb15cab25dc9538e8a1b1d34f1f2382486e2848ea29c110591a9aebc",
+  "raw_rows": 802,
+  "raw_columns": 68,
+  "target_map_raw_to_canonical": {
+    "P inorg_7": "labile_pi",
+    "P org": "labile_po",
+    "P inorg_4": "moderately_labile_pi",
+    "P org_2": "moderately_labile_po",
+    "P": "primary_mineral_p",
+    "P_7": "occluded_p",
+    "P_6": "total_p",
+    "P org_6": "organic_p_agg"
+  },
+  "feature_map_raw_to_canonical": {
+    "pH": "ph",
+    "TOC": "toc_pct",
+    "TN": "tn_pct",
+    "MAT_2": "mat_c",
+    "MAP_2": "map_mm",
+    "Aridity index": "aridity_index",
+    "Elev2": "elevation_m",
+    "Depth soil": "depth_cm",
+    "Sand": "sand_pct",
+    "Silt": "silt_pct",
+    "<2 \u00b5m": "clay_pct",
+    "DBD": "bulk_density_g_cm3",
+    "Al": "al_dcb_mg_kg",
+    "Fe": "fe_dcb_mg_kg",
+    "Al_2": "al_oxalate_mg_kg",
+    "Fe_2": "fe_oxalate_mg_kg",
+    "Latitude 2": "latitude",
+    "Longitude 2": "longitude"
+  },
+  "feature_sets": {
+    "core": [
+      "ph",
+      "toc_pct",
+      "mat_c",
+      "map_mm",
+      "aridity_index",
+      "elevation_m",
+      "depth_cm"
+    ],
+    "core_clay": [
+      "ph",
+      "toc_pct",
+      "mat_c",
+      "map_mm",
+      "aridity_index",
+      "elevation_m",
+      "depth_cm",
+      "clay_pct"
+    ],
+    "core_tn_clay": [
+      "ph",
+      "toc_pct",
+      "tn_pct",
+      "mat_c",
+      "map_mm",
+      "aridity_index",
+      "elevation_m",
+      "depth_cm",
+      "clay_pct"
+    ]
+  },
+  "corrections": [
+    "primary_mineral_p from raw 'P' (HCl Pi); derived 'P inorg_8' rejected, it encodes 93 missing values as zero",
+    "moderately_labile_pi from raw 'P inorg_4' (OH Pi); derived 'P inorg_9' rejected, it encodes 51 missing values as zero",
+    "country filled as Jamaica on 2 rows, flagged country_filled",
+    "7 Droe Germany rows at latitude 63.23 flagged coord_suspect, values kept unchanged",
+    "Depth soil renamed depth_cm, declared unit metres in PANGAEA, values are centimetres"
+  ],
+  "feature_set_files": {
+    "core": {
+      "file": "phosphorus_core.csv",
+      "sha256": "20cff39183204f0d4134d824ea4561be736807b4323e5fbc7e3610fe2e0bb3e2",
+      "rows_complete_on_features": 484,
+      "features": [
+        "ph",
+        "toc_pct",
+        "mat_c",
+        "map_mm",
+        "aridity_index",
+        "elevation_m",
+        "depth_cm"
+      ],
+      "target_denominators": {
+        "labile_pi": 476,
+        "labile_po": 452,
+        "moderately_labile_pi": 466,
+        "moderately_labile_po": 447,
+        "primary_mineral_p": 481,
+        "occluded_p": 478,
+        "total_p": 479,
+        "organic_p_agg": 443
+      },
+      "references": 61,
+      "site_groups": 229,
+      "countries": 29
+    },
+    "core_clay": {
+      "file": "phosphorus_core_clay.csv",
+      "sha256": "e27f10a2acbba0d7f68c999da0db01f8d3a63b61b953e09c132695b79e9ec0c3",
+      "rows_complete_on_features": 310,
+      "features": [
+        "ph",
+        "toc_pct",
+        "mat_c",
+        "map_mm",
+        "aridity_index",
+        "elevation_m",
+        "depth_cm",
+        "clay_pct"
+      ],
+      "target_denominators": {
+        "labile_pi": 302,
+        "labile_po": 293,
+        "moderately_labile_pi": 295,
+        "moderately_labile_po": 291,
+        "primary_mineral_p": 308,
+        "occluded_p": 304,
+        "total_p": 305,
+        "organic_p_agg": 291
+      },
+      "references": 32,
+      "site_groups": 161,
+      "countries": 19
+    },
+    "core_tn_clay": {
+      "file": "phosphorus_core_tn_clay.csv",
+      "sha256": "880ab0ffdeee81930e7a5def485cf350616b7ee346095e07693a7922723520a5",
+      "rows_complete_on_features": 228,
+      "features": [
+        "ph",
+        "toc_pct",
+        "tn_pct",
+        "mat_c",
+        "map_mm",
+        "aridity_index",
+        "elevation_m",
+        "depth_cm",
+        "clay_pct"
+      ],
+      "target_denominators": {
+        "labile_pi": 222,
+        "labile_po": 216,
+        "moderately_labile_pi": 217,
+        "moderately_labile_po": 214,
+        "primary_mineral_p": 227,
+        "occluded_p": 227,
+        "total_p": 228,
+        "organic_p_agg": 214
+      },
+      "references": 19,
+      "site_groups": 140,
+      "countries": 16
+    }
+  }
+}
