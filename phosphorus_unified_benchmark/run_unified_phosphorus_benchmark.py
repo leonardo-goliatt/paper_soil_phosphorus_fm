@@ -310,11 +310,12 @@ def main() -> None:
         importlib.import_module(mod)
 
     versions = {}
-    for dist in md.distributions():
-        name = dist.metadata["Name"].lower()
-        if name in {"numpy", "pandas", "scikit-learn", "scipy", "optuna",
-                    "xgboost", "tabicl", "torch"}:
-            versions[name] = dist.version
+    for name in ["numpy", "pandas", "scikit-learn", "scipy", "optuna",
+                 "xgboost", "tabicl", "torch"]:
+        try:
+            versions[name] = md.version(name)
+        except md.PackageNotFoundError:
+            pass
     config = {
         "split": args.split, "trials": args.trials,
         "inner_folds": args.inner_folds, "device": args.device,
