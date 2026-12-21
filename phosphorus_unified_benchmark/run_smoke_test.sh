@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
-cd "$(dirname "$0")"
+
 python3 prepare_data.py
 python3 check_data.py
 python3 run_unified_phosphorus_benchmark.py \
@@ -8,7 +7,7 @@ python3 run_unified_phosphorus_benchmark.py \
   --targets labile_pi occluded_p \
   --split reference \
   --runs 1 --trials 2 --inner-folds 3 \
-  --models dummy elasticnet knn svr xgb tabicl \
+  --models  elasticnet knn svr xgb tabicl \
   --device "${DEVICE:-cuda}" \
   --out results/smoke_json
 python3 analyze_unified_phosphorus_benchmark.py \

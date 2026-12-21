@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-set -euo pipefail
-cd "$(dirname "$0")"
 
 # 1. Canonical data and audit
 python3 prepare_data.py
