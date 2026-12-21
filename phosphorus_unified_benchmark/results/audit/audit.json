@@ -193,6 +193,59 @@
       "references": 19,
       "site_groups": 140,
       "countries": 16
+    },
+    "core_totalp": {
+      "n_rows": 479,
+      "n_unique_vectors": 479,
+      "excess_rows": 0,
+      "rows_in_repeated_groups": 0,
+      "max_multiplicity": 1,
+      "expected_test_twin_share_random_split": 0.0,
+      "label_conflicts": {
+        "labile_pi": {
+          "repeated_groups": 0,
+          "groups_with_label_spread": 0,
+          "max_label_range": 0.0
+        },
+        "labile_po": {
+          "repeated_groups": 0,
+          "groups_with_label_spread": 0,
+          "max_label_range": 0.0
+        },
+        "moderately_labile_pi": {
+          "repeated_groups": 0,
+          "groups_with_label_spread": 0,
+          "max_label_range": 0.0
+        },
+        "moderately_labile_po": {
+          "repeated_groups": 0,
+          "groups_with_label_spread": 0,
+          "max_label_range": 0.0
+        },
+        "primary_mineral_p": {
+          "repeated_groups": 0,
+          "groups_with_label_spread": 0,
+          "max_label_range": 0.0
+        },
+        "occluded_p": {
+          "repeated_groups": 0,
+          "groups_with_label_spread": 0,
+          "max_label_range": 0.0
+        },
+        "total_p": {
+          "repeated_groups": 0,
+          "groups_with_label_spread": 0,
+          "max_label_range": 0.0
+        },
+        "organic_p_agg": {
+          "repeated_groups": 0,
+          "groups_with_label_spread": 0,
+          "max_label_range": 0.0
+        }
+      },
+      "references": 59,
+      "site_groups": 224,
+      "countries": 28
     }
   }
 }

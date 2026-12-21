@@ -73,6 +73,10 @@ FEATURE_SETS = {
                   "elevation_m", "depth_cm", "clay_pct"],
     "core_tn_clay": ["ph", "toc_pct", "tn_pct", "mat_c", "map_mm",
                      "aridity_index", "elevation_m", "depth_cm", "clay_pct"],
+    # Leakage-dose arm only. total_p is the sum of the target fractions,
+    # so this set exists to measure inflation, never for the primary claim.
+    "core_totalp": ["ph", "toc_pct", "mat_c", "map_mm", "aridity_index",
+                    "elevation_m", "depth_cm", "total_p"],
 }
 GROUP_COLS = ["code", "reference", "country", "site", "site_group",
               "latitude", "longitude", "coord_suspect", "country_filled"]
@@ -152,7 +156,7 @@ def main() -> None:
     targets = list(TARGET_MAP.values())
     for name, features in FEATURE_SETS.items():
         sub = df.dropna(subset=features).copy()
-        cols = GROUP_COLS + features + targets
+        cols = list(dict.fromkeys(GROUP_COLS + features + targets))
         path = out_dir / f"phosphorus_{name}.csv"
         sub[cols].to_csv(path, index=False)
         manifest["feature_set_files"][name] = {

@@ -65,6 +65,16 @@
       "elevation_m",
       "depth_cm",
       "clay_pct"
+    ],
+    "core_totalp": [
+      "ph",
+      "toc_pct",
+      "mat_c",
+      "map_mm",
+      "aridity_index",
+      "elevation_m",
+      "depth_cm",
+      "total_p"
     ]
   },
   "corrections": [
@@ -158,6 +168,34 @@
       "references": 19,
       "site_groups": 140,
       "countries": 16
+    },
+    "core_totalp": {
+      "file": "phosphorus_core_totalp.csv",
+      "sha256": "1a400ec7ad4ce2d49d8373c8e84991b67c6166ed18a1e0470137c2edfd50e6ae",
+      "rows_complete_on_features": 479,
+      "features": [
+        "ph",
+        "toc_pct",
+        "mat_c",
+        "map_mm",
+        "aridity_index",
+        "elevation_m",
+        "depth_cm",
+        "total_p"
+      ],
+      "target_denominators": {
+        "labile_pi": 471,
+        "labile_po": 452,
+        "moderately_labile_pi": 465,
+        "moderately_labile_po": 447,
+        "primary_mineral_p": 476,
+        "occluded_p": 478,
+        "total_p": 479,
+        "organic_p_agg": 443
+      },
+      "references": 59,
+      "site_groups": 224,
+      "countries": 28
     }
   }
 }
