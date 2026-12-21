@@ -246,6 +246,59 @@
       "references": 59,
       "site_groups": 224,
       "countries": 28
+    },
+    "core_common": {
+      "n_rows": 479,
+      "n_unique_vectors": 476,
+      "excess_rows": 3,
+      "rows_in_repeated_groups": 6,
+      "max_multiplicity": 2,
+      "expected_test_twin_share_random_split": 0.0088,
+      "label_conflicts": {
+        "labile_pi": {
+          "repeated_groups": 3,
+          "groups_with_label_spread": 3,
+          "max_label_range": 3.3999999999999995
+        },
+        "labile_po": {
+          "repeated_groups": 3,
+          "groups_with_label_spread": 3,
+          "max_label_range": 16.6
+        },
+        "moderately_labile_pi": {
+          "repeated_groups": 3,
+          "groups_with_label_spread": 3,
+          "max_label_range": 2.8000000000000007
+        },
+        "moderately_labile_po": {
+          "repeated_groups": 3,
+          "groups_with_label_spread": 3,
+          "max_label_range": 8.3
+        },
+        "primary_mineral_p": {
+          "repeated_groups": 3,
+          "groups_with_label_spread": 3,
+          "max_label_range": 6.5
+        },
+        "occluded_p": {
+          "repeated_groups": 3,
+          "groups_with_label_spread": 3,
+          "max_label_range": 101.8
+        },
+        "total_p": {
+          "repeated_groups": 3,
+          "groups_with_label_spread": 3,
+          "max_label_range": 85.4
+        },
+        "organic_p_agg": {
+          "repeated_groups": 2,
+          "groups_with_label_spread": 2,
+          "max_label_range": 6.600000000000001
+        }
+      },
+      "references": 59,
+      "site_groups": 224,
+      "countries": 28
     }
   }
 }

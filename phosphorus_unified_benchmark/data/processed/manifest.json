@@ -75,6 +75,20 @@
       "elevation_m",
       "depth_cm",
       "total_p"
+    ],
+    "core_common": [
+      "ph",
+      "toc_pct",
+      "mat_c",
+      "map_mm",
+      "aridity_index",
+      "elevation_m",
+      "depth_cm"
+    ]
+  },
+  "row_requirements": {
+    "core_common": [
+      "total_p"
     ]
   },
   "corrections": [
@@ -182,6 +196,33 @@
         "elevation_m",
         "depth_cm",
         "total_p"
+      ],
+      "target_denominators": {
+        "labile_pi": 471,
+        "labile_po": 452,
+        "moderately_labile_pi": 465,
+        "moderately_labile_po": 447,
+        "primary_mineral_p": 476,
+        "occluded_p": 478,
+        "total_p": 479,
+        "organic_p_agg": 443
+      },
+      "references": 59,
+      "site_groups": 224,
+      "countries": 28
+    },
+    "core_common": {
+      "file": "phosphorus_core_common.csv",
+      "sha256": "ba35b04c6a6fed2f6cdb92508f5404a58f546110937e6f1f74e2feda7028f42b",
+      "rows_complete_on_features": 479,
+      "features": [
+        "ph",
+        "toc_pct",
+        "mat_c",
+        "map_mm",
+        "aridity_index",
+        "elevation_m",
+        "depth_cm"
       ],
       "target_denominators": {
         "labile_pi": 471,

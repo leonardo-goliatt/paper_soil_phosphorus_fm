@@ -45,6 +45,9 @@ SPECS = {
     # Leakage-dose arm only, see docs/leakage_dose.md.
     "core_totalp": FeatureSetSpec(
         "core_totalp", "phosphorus_core_totalp.csv", CORE + ("total_p",)),
+    # Leakage-dose control: core features, core_totalp rows.
+    "core_common": FeatureSetSpec(
+        "core_common", "phosphorus_core_common.csv", CORE),
 }
 
 GROUP_COLUMNS = {

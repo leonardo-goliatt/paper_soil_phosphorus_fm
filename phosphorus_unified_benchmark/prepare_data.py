@@ -77,7 +77,16 @@ FEATURE_SETS = {
     # so this set exists to measure inflation, never for the primary claim.
     "core_totalp": ["ph", "toc_pct", "mat_c", "map_mm", "aridity_index",
                     "elevation_m", "depth_cm", "total_p"],
+    # Leakage-dose control: core features on exactly the core_totalp rows,
+    # so all four dose arms share one row universe per target and the
+    # grouped partitions of arms A and C coincide run by run.
+    "core_common": ["ph", "toc_pct", "mat_c", "map_mm", "aridity_index",
+                    "elevation_m", "depth_cm"],
 }
+# Extra columns that must be measured for a row to enter a feature set,
+# beyond the features themselves. core_common keeps only rows where
+# total_p is measured, matching core_totalp row for row.
+ROW_REQUIREMENTS = {"core_common": ["total_p"]}
 GROUP_COLS = ["code", "reference", "country", "site", "site_group",
               "latitude", "longitude", "coord_suspect", "country_filled"]
 
@@ -140,6 +149,7 @@ def main() -> None:
         "target_map_raw_to_canonical": TARGET_MAP,
         "feature_map_raw_to_canonical": FEATURE_MAP,
         "feature_sets": FEATURE_SETS,
+        "row_requirements": ROW_REQUIREMENTS,
         "corrections": [
             "primary_mineral_p from raw 'P' (HCl Pi); derived 'P inorg_8' "
             "rejected, it encodes 93 missing values as zero",
@@ -155,7 +165,8 @@ def main() -> None:
     }
     targets = list(TARGET_MAP.values())
     for name, features in FEATURE_SETS.items():
-        sub = df.dropna(subset=features).copy()
+        sub = df.dropna(
+            subset=features + ROW_REQUIREMENTS.get(name, [])).copy()
         cols = list(dict.fromkeys(GROUP_COLS + features + targets))
         path = out_dir / f"phosphorus_{name}.csv"
         sub[cols].to_csv(path, index=False)

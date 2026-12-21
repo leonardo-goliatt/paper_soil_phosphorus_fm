@@ -31,3 +31,11 @@ core_totalp,primary_mineral_p,476,14,57,221,28,17.65,615.4
 core_totalp,occluded_p,478,0,59,223,28,130.2,1129.9
 core_totalp,total_p,479,0,59,224,28,343.0,2157.0
 core_totalp,organic_p_agg,443,0,54,216,27,68.23,818.04
+core_common,labile_pi,471,1,58,223,28,12.37,252.7
+core_common,labile_po,452,3,56,221,27,11.25,395.0
+core_common,moderately_labile_pi,465,5,57,216,28,24.9,322.0
+core_common,moderately_labile_po,447,1,55,217,27,56.0,910.0
+core_common,primary_mineral_p,476,14,57,221,28,17.65,615.4
+core_common,occluded_p,478,0,59,223,28,130.2,1129.9
+core_common,total_p,479,0,59,224,28,343.0,2157.0
+core_common,organic_p_agg,443,0,54,216,27,68.23,818.04
