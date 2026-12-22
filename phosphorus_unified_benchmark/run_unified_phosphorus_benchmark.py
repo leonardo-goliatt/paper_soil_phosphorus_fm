@@ -53,8 +53,17 @@ from data_loader import PRIMARY_TARGETS, SPECS, TARGETS, load_task
 
 MODELS = ["dummy", "elasticnet", "knn", "svr", "xgb", "rf", "rf_he",
           "extratrees", "tabicl", "tabpfn"]
-# He et al. (2023) exact recipe: randomForest, 500 trees, mtry 3, no HPO.
-RF_HE_PARAMS = {"n_estimators": 500, "max_features": 3}
+# He et al. (2023) recipe, closest scikit-learn equivalent, no HPO.
+# R randomForest defaults: ntree 500, mtry 3 (theirs), nodesize 5 for
+# regression, bootstrap sample of size n with replacement. nodesize is
+# the minimum terminal node size, splitting stops at nodes with at most
+# 5 samples; it is not min_samples_leaf 5, which would force every leaf
+# to hold 5. Closest equivalent: min_samples_split 6, leaves free.
+# Remaining differences, declared: biome one-hot against native factor
+# splits, log1p target against original scale, holdout against their
+# out-of-bag and cross-validation estimates.
+RF_HE_PARAMS = {"n_estimators": 500, "max_features": 3,
+                "min_samples_split": 6}
 
 
 def jdefault(x):

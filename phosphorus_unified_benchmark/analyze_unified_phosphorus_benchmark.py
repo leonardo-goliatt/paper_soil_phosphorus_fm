@@ -125,7 +125,9 @@ def main() -> None:
     deltas = paired_deltas(df)
     deltas.to_csv(out / "paired_deltas.csv", index=False)
 
-    pareto = (summary.groupby("model")
+    # One Pareto row per arm: never average across feature sets or
+    # split schemes, random and grouped arms are different questions.
+    pareto = (summary.groupby(["feature_set", "split", "model"])
                      .agg(tasks=("target", "size"),
                           r2_log1p_macro=("r2_log1p_mean", "mean"),
                           seconds_median=("seconds_median", "median"))
