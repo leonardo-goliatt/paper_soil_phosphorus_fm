@@ -48,6 +48,22 @@ SPECS = {
     # Leakage-dose control: core features, core_totalp rows.
     "core_common": FeatureSetSpec(
         "core_common", "phosphorus_core_common.csv", CORE),
+    # He et al. (2023) paired replication, see prepare_he2023.py.
+    # Same 1,263 complete rows in both; total P in or out.
+    "he2023_11": FeatureSetSpec(
+        "he2023_11", "phosphorus_he2023_11.csv",
+        ("depth_cm", "mat_c", "map_mm", "elevation_m", "clay_g_kg",
+         "sand_g_kg", "ph", "soc_g_kg", "weathering_stage",
+         "biome_boreal_forest", "biome_desert", "biome_grassland",
+         "biome_savanna", "biome_temperate_forest",
+         "biome_tropical_forest", "biome_tundra", "total_p")),
+    "he2023_10_nototalp": FeatureSetSpec(
+        "he2023_10_nototalp", "phosphorus_he2023_10_nototalp.csv",
+        ("depth_cm", "mat_c", "map_mm", "elevation_m", "clay_g_kg",
+         "sand_g_kg", "ph", "soc_g_kg", "weathering_stage",
+         "biome_boreal_forest", "biome_desert", "biome_grassland",
+         "biome_savanna", "biome_temperate_forest",
+         "biome_tropical_forest", "biome_tundra")),
 }
 
 GROUP_COLUMNS = {

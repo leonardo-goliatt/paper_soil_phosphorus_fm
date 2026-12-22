@@ -11,7 +11,7 @@ Predictors: pH, TOC, TN, texture, bulk density, MAT, MAP, elevation, aridity.
 ## Protocol, inherited from pedotransfer paper
 1. Duplicate audit on model space, exact duplicates removed, repeated predictor vectors grouped.
 2. Grouped partitions by Reference and by Site, identical splits for every model, 70/30, 20 repetitions.
-3. Models: TabICL fixed, ElasticNet, KNN, SVR, XGBoost with Bayesian HPO inside training fold. No MLP.
+3. Models: TabICL fixed, ElasticNet, KNN, SVR, XGBoost with Bayesian HPO inside training fold. No MLP. Amendment 2026-12-21, after the leakage dose closed: RandomForest and ExtraTrees added as controls under the same HPO protocol, because random forest is the classical benchmark of He et al. 2023. They run into the existing result directories on identical splits via run_tree_controls.sh, dose arms first, then the primary core arm.
 4. One model per target, rich JSON per fit, metrics R2, CCC, RMSE, MAE, cost.
 5. Paired deltas, bootstrap intervals, Wilcoxon with Holm, Pareto accuracy against cost.
 6. Ablations: expensive predictors removed, leakage dose with random against grouped splits, small-sample limit.

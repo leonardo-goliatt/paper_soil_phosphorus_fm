@@ -1,0 +1,55 @@
+{
+  "source_doi": "10.6084/m9.figshare.16988029",
+  "paper_doi": "10.5194/bg-20-4147-2023",
+  "tables": {
+    "he2023_11": {
+      "file": "phosphorus_he2023_11.csv",
+      "rows": 1263,
+      "features": [
+        "depth_cm",
+        "mat_c",
+        "map_mm",
+        "elevation_m",
+        "clay_g_kg",
+        "sand_g_kg",
+        "ph",
+        "soc_g_kg",
+        "weathering_stage",
+        "biome_boreal_forest",
+        "biome_desert",
+        "biome_grassland",
+        "biome_savanna",
+        "biome_temperate_forest",
+        "biome_tropical_forest",
+        "biome_tundra",
+        "total_p"
+      ],
+      "sha256": "430c23df6226f61d07eea380e8f74c95e852270568e839e2e36cf4ff9fe40954",
+      "references": 227
+    },
+    "he2023_10_nototalp": {
+      "file": "phosphorus_he2023_10_nototalp.csv",
+      "rows": 1263,
+      "features": [
+        "depth_cm",
+        "mat_c",
+        "map_mm",
+        "elevation_m",
+        "clay_g_kg",
+        "sand_g_kg",
+        "ph",
+        "soc_g_kg",
+        "weathering_stage",
+        "biome_boreal_forest",
+        "biome_desert",
+        "biome_grassland",
+        "biome_savanna",
+        "biome_temperate_forest",
+        "biome_tropical_forest",
+        "biome_tundra"
+      ],
+      "sha256": "430c23df6226f61d07eea380e8f74c95e852270568e839e2e36cf4ff9fe40954",
+      "references": 227
+    }
+  }
+}

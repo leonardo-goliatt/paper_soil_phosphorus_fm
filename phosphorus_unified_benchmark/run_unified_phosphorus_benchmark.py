@@ -2,8 +2,14 @@
 """Unified single-output benchmark for soil phosphorus Hedley fractions.
 
 Protocol inherited from the pedotransfer benchmark, data swapped:
-ElasticNet, KNN, SVR, XGBoost get Bayesian HPO inside each outer
-training set. TabICL is pretrained and fixed, no dataset-specific HPO.
+ElasticNet, KNN, SVR, XGBoost, RandomForest and ExtraTrees get
+Bayesian HPO inside each outer training set. The two tree ensembles
+were added on 2026-12-21, after the leakage dose closed, because
+random forest is the classical benchmark of the Hedley literature
+(He et al. 2023) and a reviewer would ask for it. They run into the
+same result directories with --models rf extratrees, on the identical
+splits, so existing JSONs stay untouched. TabICL is pretrained and
+fixed, no dataset-specific HPO.
 A training-mean dummy anchors every task. No MLP, by design decision
 recorded in docs/PROTOCOL.md. One model per target.
 
@@ -34,6 +40,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.compose import TransformedTargetRegressor
+from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor
 from sklearn.linear_model import ElasticNet
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GroupKFold, GroupShuffleSplit, KFold
@@ -44,7 +51,8 @@ from sklearn.svm import SVR
 
 from data_loader import PRIMARY_TARGETS, SPECS, TARGETS, load_task
 
-MODELS = ["dummy", "elasticnet", "knn", "svr", "xgb", "tabicl"]
+MODELS = ["dummy", "elasticnet", "knn", "svr", "xgb", "rf",
+          "extratrees", "tabicl"]
 
 
 def jdefault(x):
@@ -179,6 +187,18 @@ def suggest(trial, model):
                                                   log=True),
                     reg_lambda=trial.suggest_float("reg_lambda", 1e-8, 100,
                                                    log=True))
+    if model in {"rf", "extratrees"}:
+        # n_estimators capped at 500: at n near 330 training rows the
+        # variance gain beyond that is negligible and HPO cost is not.
+        return dict(n_estimators=trial.suggest_int("n_estimators", 100, 500),
+                    max_depth=trial.suggest_categorical(
+                        "max_depth", [None, 4, 6, 8, 12, 16]),
+                    min_samples_leaf=trial.suggest_int(
+                        "min_samples_leaf", 1, 20),
+                    min_samples_split=trial.suggest_int(
+                        "min_samples_split", 2, 20),
+                    max_features=trial.suggest_float(
+                        "max_features", 0.3, 1.0))
     raise KeyError(model)
 
 
@@ -195,6 +215,10 @@ def make_sklearn(model, params, seed):
         from xgboost import XGBRegressor
         return XGBRegressor(objective="reg:squarederror", random_state=seed,
                             n_jobs=1, tree_method="hist", **params)
+    if model == "rf":
+        return RandomForestRegressor(random_state=seed, n_jobs=1, **params)
+    if model == "extratrees":
+        return ExtraTreesRegressor(random_state=seed, n_jobs=1, **params)
     raise KeyError(model)
 
 
