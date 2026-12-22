@@ -52,7 +52,7 @@ from sklearn.svm import SVR
 from data_loader import PRIMARY_TARGETS, SPECS, TARGETS, load_task
 
 MODELS = ["dummy", "elasticnet", "knn", "svr", "xgb", "rf", "rf_he",
-          "extratrees", "tabicl"]
+          "extratrees", "tabicl", "tabpfn"]
 # He et al. (2023) exact recipe: randomForest, 500 trees, mtry 3, no HPO.
 RF_HE_PARAMS = {"n_estimators": 500, "max_features": 3}
 
@@ -237,17 +237,20 @@ def fit_predict(Xtr, ytr, Xte, model, params, seed, opts):
     if model == "dummy":
         pred = np.full(len(Xte), float(np.mean(ytr)))
         return pred, time.perf_counter() - start, 0.0
-    if model == "tabicl":
-        from tabicl import TabICLRegressor
+    if model in {"tabicl", "tabpfn"}:
+        if model == "tabicl":
+            from tabicl import TabICLRegressor as FMRegressor
+        else:
+            from tabpfn import TabPFNRegressor as FMRegressor
         y_fit = np.log1p(ytr) if opts.target_transform == "log1p" else ytr
         kwargs = {"random_state": seed}
         if opts.device:
             kwargs["device"] = opts.device
         try:
-            est = TabICLRegressor(**kwargs)
+            est = FMRegressor(**kwargs)
         except TypeError:
             kwargs.pop("device", None)
-            est = TabICLRegressor(**kwargs)
+            est = FMRegressor(**kwargs)
         est.fit(Xtr, y_fit)
         fit_t = time.perf_counter() - start
         start = time.perf_counter()
@@ -326,18 +329,19 @@ def main() -> None:
     import importlib
     import importlib.metadata as md
     needed = set()
-    if "tabicl" in args.models:
-        needed.add("tabicl")
+    for fm in ("tabicl", "tabpfn"):
+        if fm in args.models:
+            needed.add(fm)
     if "xgb" in args.models:
         needed.add("xgboost")
-    if set(args.models) - {"tabicl", "dummy"}:
+    if set(args.models) - {"tabicl", "tabpfn", "dummy", "rf_he"}:
         needed.add("optuna")
     for mod in needed:
         importlib.import_module(mod)
 
     versions = {}
     for name in ["numpy", "pandas", "scikit-learn", "scipy", "optuna",
-                 "xgboost", "tabicl", "torch"]:
+                 "xgboost", "tabicl", "tabpfn", "torch"]:
         try:
             versions[name] = md.version(name)
         except md.PackageNotFoundError:
@@ -383,7 +387,7 @@ def main() -> None:
                     hpo, best = None, {}
                     if model == "rf_he":
                         best = dict(RF_HE_PARAMS)
-                    elif model not in {"tabicl", "dummy"}:
+                    elif model not in {"tabicl", "tabpfn", "dummy"}:
                         best, best_cv, hpo_t = tune(
                             task["X"][tr], task["y"][tr], groups_all[tr],
                             model, seed, args.trials, args.inner_folds, args)
