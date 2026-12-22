@@ -45,6 +45,13 @@
       "elevation_m",
       "depth_cm"
     ],
+    "core5": [
+      "ph",
+      "toc_pct",
+      "mat_c",
+      "map_mm",
+      "aridity_index"
+    ],
     "core_clay": [
       "ph",
       "toc_pct",
@@ -125,6 +132,31 @@
       "references": 61,
       "site_groups": 229,
       "countries": 29
+    },
+    "core5": {
+      "file": "phosphorus_core5.csv",
+      "sha256": "c7d5d5978a8b3788dee920570a73b9f7976eee0fe197ecf4216ec332831e9859",
+      "rows_complete_on_features": 549,
+      "features": [
+        "ph",
+        "toc_pct",
+        "mat_c",
+        "map_mm",
+        "aridity_index"
+      ],
+      "target_denominators": {
+        "labile_pi": 538,
+        "labile_po": 514,
+        "moderately_labile_pi": 528,
+        "moderately_labile_po": 509,
+        "primary_mineral_p": 543,
+        "occluded_p": 543,
+        "total_p": 544,
+        "organic_p_agg": 505
+      },
+      "references": 70,
+      "site_groups": 264,
+      "countries": 31
     },
     "core_clay": {
       "file": "phosphorus_core_clay.csv",

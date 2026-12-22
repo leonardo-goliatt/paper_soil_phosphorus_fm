@@ -7,6 +7,14 @@ core,primary_mineral_p,481,14,59,226,29,18.0,1031.4
 core,occluded_p,478,0,59,223,28,130.2,1129.9
 core,total_p,479,0,59,224,28,343.0,2157.0
 core,organic_p_agg,443,0,54,216,27,68.23,818.04
+core5,labile_pi,538,1,68,262,31,13.934999999999999,252.7
+core5,labile_po,514,3,64,255,29,11.3124,395.0
+core5,moderately_labile_pi,528,8,66,251,31,25.1,434.9
+core5,moderately_labile_po,509,1,63,251,29,57.6923,910.0
+core5,primary_mineral_p,543,14,67,258,31,21.0,1031.4
+core5,occluded_p,543,0,68,258,30,141.3,1129.9
+core5,total_p,544,0,68,259,30,377.75,2157.0
+core5,organic_p_agg,505,0,62,250,29,70.3,818.04
 core_clay,labile_pi,302,0,31,160,18,11.155000000000001,199.0
 core_clay,labile_po,293,0,28,154,17,9.8,395.0
 core_clay,moderately_labile_pi,295,1,30,151,18,22.1,269.0

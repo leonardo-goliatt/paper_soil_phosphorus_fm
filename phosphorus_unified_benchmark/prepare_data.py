@@ -69,6 +69,10 @@ FEATURE_MAP = {
 FEATURE_SETS = {
     "core": ["ph", "toc_pct", "mat_c", "map_mm", "aridity_index",
              "elevation_m", "depth_cm"],
+    # Five-variable set chosen by Leo on 2026-12-21 from the exhaustive
+    # combination audit: soil chemistry plus climate, no elevation or
+    # depth, 549 complete rows across 70 references.
+    "core5": ["ph", "toc_pct", "mat_c", "map_mm", "aridity_index"],
     "core_clay": ["ph", "toc_pct", "mat_c", "map_mm", "aridity_index",
                   "elevation_m", "depth_cm", "clay_pct"],
     "core_tn_clay": ["ph", "toc_pct", "tn_pct", "mat_c", "map_mm",
