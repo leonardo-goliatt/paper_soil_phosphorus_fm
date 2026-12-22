@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 STAGE="${1:-all}"
-MODELS="dummy elasticnet knn svr xgb rf extratrees tabicl"
+MODELS="elasticnet knn svr xgb rf extratrees tabicl"
 
 python3 prepare_he2023.py
 
