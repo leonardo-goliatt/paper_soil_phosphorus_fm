@@ -62,42 +62,42 @@ def holm(pvalues: pd.Series) -> pd.Series:
     return pd.Series(adjusted).reindex(pvalues.index)
 
 
-def paired_deltas(df: pd.DataFrame, reference: str = "tabicl",
-                  n_boot: int = 10000, seed: int = 20261221) -> pd.DataFrame:
-    rng = np.random.default_rng(seed)
+def paired_deltas(df: pd.DataFrame, reference: str = "tabicl") -> pd.DataFrame:
     rows = []
     keys = ["feature_set", "target", "split", "split_hash"]
+    # tamanho do teste dividido pelo tamanho do treino, por tarefa
+    ratio = (df.n_test / df.n_train).groupby(
+        [df.feature_set, df.target, df.split]).mean()
     ref = df[df.model == reference].set_index(keys)["r2_log1p"]
+
     for model in sorted(set(df.model) - {reference}):
         other = df[df.model == model].set_index(keys)["r2_log1p"]
         joined = pd.concat([ref.rename("ref"), other.rename("other")],
                            axis=1, join="inner").dropna()
-        for (feature_set, target, split), grp in joined.groupby(
-                level=[0, 1, 2]):
+        for (feature_set, target, split), grp in joined.groupby(level=[0, 1, 2]):
             delta = (grp["ref"] - grp["other"]).to_numpy()
-            if len(delta) == 0:
+            J = len(delta)
+            if J < 2:
                 continue
-            boots = rng.choice(delta, size=(n_boot, len(delta)),
-                               replace=True).mean(axis=1)
-            if len(delta) >= 6 and np.any(delta != 0):
-                p_value = float(stats.wilcoxon(delta).pvalue)
-            else:
-                p_value = float("nan")
+            mean = delta.mean()
+            # erro padrão corrigido (Nadeau-Bengio)
+            se = np.sqrt((1 / J + ratio.loc[(feature_set, target, split)])
+                         * delta.var(ddof=1))
+            h = stats.t.ppf(0.975, J - 1) * se
             rows.append({
                 "feature_set": feature_set, "target": target,
-                "split": split, "baseline": model,
-                "n_pairs": int(len(delta)),
-                "mean_delta_r2_log1p": float(delta.mean()),
-                "median_delta_r2_log1p": float(np.median(delta)),
-                "ci95_low": float(np.percentile(boots, 2.5)),
-                "ci95_high": float(np.percentile(boots, 97.5)),
+                "split": split, "baseline": model, "n_pairs": J,
+                "mean_delta_r2_log1p": float(mean),
+                "ci95_low": float(mean - h),
+                "ci95_high": float(mean + h),
                 "wins": int((delta > 0).sum()),
-                "wilcoxon_p": p_value,
+                "p_nb": float(2 * stats.t.sf(abs(mean / se), J - 1)),
             })
+
     out = pd.DataFrame(rows)
-    if len(out) and out["wilcoxon_p"].notna().any():
-        mask = out["wilcoxon_p"].notna()
-        out.loc[mask, "wilcoxon_p_holm"] = holm(out.loc[mask, "wilcoxon_p"])
+    if len(out) and out["p_nb"].notna().any():
+        mask = out["p_nb"].notna()
+        out.loc[mask, "p_nb_holm"] = holm(out.loc[mask, "p_nb"])
     return out
 
 
