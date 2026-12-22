@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 STAGE="${1:-all}"
-MODELS="elasticnet knn svr xgb rf extratrees tabicl"
+MODELS="dummy elasticnet knn svr xgb rf extratrees tabicl"
 
 python3 prepare_he2023.py
 
@@ -19,7 +19,7 @@ run_arm () {
     --runs 5 --trials 30 --inner-folds 5 \
     --models $MODELS --device cuda --out "results/$out"
   python3 analyze_unified_phosphorus_benchmark.py \
-    --json-dir "results/$out" --out "results/${out%_json}_paper"
+    --input "results/$out" --output "results/${out%_json}_paper"
 }
 
 if [ "$STAGE" = "he_design" ] || [ "$STAGE" = "all" ]; then
@@ -31,5 +31,6 @@ if [ "$STAGE" = "dose" ] || [ "$STAGE" = "all" ]; then
   run_arm he2023_11           reference he2023_c_json
   # Arm D already ran in he_design; resume skips finished JSONs.
   run_arm he2023_11           random    he2023_d_json
+  python3 analyze_leakage_dose.py --preset he2023
 fi
 echo "He2023 stage $STAGE done."
