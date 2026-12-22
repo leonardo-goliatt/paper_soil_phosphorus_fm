@@ -51,8 +51,10 @@ from sklearn.svm import SVR
 
 from data_loader import PRIMARY_TARGETS, SPECS, TARGETS, load_task
 
-MODELS = ["dummy", "elasticnet", "knn", "svr", "xgb", "rf",
+MODELS = ["dummy", "elasticnet", "knn", "svr", "xgb", "rf", "rf_he",
           "extratrees", "tabicl"]
+# He et al. (2023) exact recipe: randomForest, 500 trees, mtry 3, no HPO.
+RF_HE_PARAMS = {"n_estimators": 500, "max_features": 3}
 
 
 def jdefault(x):
@@ -215,7 +217,7 @@ def make_sklearn(model, params, seed):
         from xgboost import XGBRegressor
         return XGBRegressor(objective="reg:squarederror", random_state=seed,
                             n_jobs=1, tree_method="hist", **params)
-    if model == "rf":
+    if model in {"rf", "rf_he"}:
         return RandomForestRegressor(random_state=seed, n_jobs=1, **params)
     if model == "extratrees":
         return ExtraTreesRegressor(random_state=seed, n_jobs=1, **params)
@@ -379,7 +381,9 @@ def main() -> None:
                             pass
                     started = time.perf_counter()
                     hpo, best = None, {}
-                    if model not in {"tabicl", "dummy"}:
+                    if model == "rf_he":
+                        best = dict(RF_HE_PARAMS)
+                    elif model not in {"tabicl", "dummy"}:
                         best, best_cv, hpo_t = tune(
                             task["X"][tr], task["y"][tr], groups_all[tr],
                             model, seed, args.trials, args.inner_folds, args)
