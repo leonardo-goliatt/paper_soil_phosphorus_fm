@@ -36,9 +36,6 @@ class FeatureSetSpec:
 
 SPECS = {
     "core": FeatureSetSpec("core", "phosphorus_core.csv", CORE),
-    "core5": FeatureSetSpec(
-        "core5", "phosphorus_core5.csv",
-        ("ph", "toc_pct", "mat_c", "map_mm", "aridity_index")),
     "core_clay": FeatureSetSpec(
         "core_clay", "phosphorus_core_clay.csv", CORE + ("clay_pct",)),
     "core_tn_clay": FeatureSetSpec(
