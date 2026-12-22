@@ -88,6 +88,49 @@ def compare(folds, group_cols, by):
     return out
 
 
+def extra_metrics(preds):
+    """CCC, R, bias and calibration slope per repeat, pooled over folds.
+
+    Computed from saved predictions, no model rerun. One row per
+    (split, pset, model, repeat, target); calibration slope is the OLS
+    slope of observed on predicted, below 1 means compressed extremes.
+    """
+    rows = []
+    keys = ["split", "pset", "model", "repeat", "target"]
+    for key, g in preds.groupby(keys):
+        y, yp = g.y_true.to_numpy(float), g.y_pred.to_numpy(float)
+        r = float(np.corrcoef(y, yp)[0, 1]) if yp.std() > 0 else np.nan
+        ccc = (2 * r * y.std(ddof=1) * yp.std(ddof=1)
+               / (y.var(ddof=1) + yp.var(ddof=1) + (y.mean() - yp.mean()) ** 2))
+        slope = (float(np.polyfit(yp, y, 1)[0]) if yp.std() > 0 else np.nan)
+        rows.append({**dict(zip(keys, key)), "n": len(y), "ccc": float(ccc),
+                     "r": r, "bias": float((yp - y).mean()),
+                     "calib_slope": slope,
+                     "n_test": len(y) / 5, "n_train": len(y) * 4 / 5})
+    return pd.DataFrame(rows)
+
+
+def compare_extra(extra, group_cols, by):
+    """Same paired Nadeau-Bengio machinery for the extra metrics."""
+    rows = []
+    for key, g in extra.groupby(group_cols):
+        ratio = (g.n_test / g.n_train).mean()
+        for metric in ["ccc", "r", "bias", "calib_slope"]:
+            w = g.pivot(index="repeat", columns=by, values=metric)
+            levels = [c for c in ORDER + ["com_p", "sem_p"] if c in w.columns]
+            for b, a in combinations(levels, 2):
+                s = nb(w[a], w[b], ratio)
+                if s:
+                    rows.append({**dict(zip(group_cols, key)),
+                                 "comparacao": f"{a} - {b}",
+                                 "metric": metric, **s})
+    out = pd.DataFrame(rows)
+    if len(out):
+        fam = [c for c in group_cols if c != "target"] + ["metric"]
+        out["p_holm"] = out.groupby(fam).p_nb.transform(holm)
+    return out
+
+
 def save(fig, path):
     fig.tight_layout()
     fig.savefig(f"{path}.png", dpi=300, bbox_inches="tight")
@@ -171,6 +214,16 @@ def main():
     models.to_csv(out / "modelos_pareados.csv", index=False)
     totalp = compare(folds, ["split", "model", "target"], "pset")
     totalp.to_csv(out / "efeito_total_p.csv", index=False)
+
+    extra = extra_metrics(preds)
+    extra.to_csv(out / "metricas_extra.csv", index=False)
+    extra_models = compare_extra(extra, ["split", "pset", "target"], "model")
+    extra_models.to_csv(out / "metricas_pareadas.csv", index=False)
+    extra_totalp = compare_extra(extra, ["split", "model", "target"], "pset")
+    extra_totalp.to_csv(out / "efeito_total_p_extra.csv", index=False)
+    if len(extra_models):
+        print(extra_models[extra_models.metric == "ccc"]
+              .round(4).to_string(index=False))
 
     r2 = folds.groupby(["target", "split", "pset", "model"]).r2.mean()
     r2.unstack(["split", "pset"]).round(4).to_csv(out / "r2_resumo.csv")
