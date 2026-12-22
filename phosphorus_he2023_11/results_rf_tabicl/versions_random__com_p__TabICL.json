@@ -1,0 +1,9 @@
+{
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "pandas": "2.2.3",
+  "scikit-learn": "1.10.0",
+  "tabicl": "2.2.1",
+  "tabpfn": "9.0.0",
+  "torch": "2.13.0"
+}
