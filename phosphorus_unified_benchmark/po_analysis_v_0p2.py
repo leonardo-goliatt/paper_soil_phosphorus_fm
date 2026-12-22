@@ -47,20 +47,20 @@ from statsmodels.stats.multicomp import pairwise_tukeyhsd
 # --------------------------------------------------------------------------
 # CONFIGURATION
 # --------------------------------------------------------------------------
-FOLDER_JSON = "./results/leakage_b_json/"        # folder with the *.json files
+FOLDER_JSON = "./results/he2023_d_json/"        # folder with the *.json files
 FOLDER_FIG = "./results/img"
 FOLDER_TAB = "./results/tab"
-METRICS = ["R2", "RMSE", "R", "CCC"]   # add "MAPE" only for strictly positive targets
+METRICS = ["R2", "R",  "MAE",  "CCC"]
 REFERENCE_METRIC = "RMSE"
 METRICS_MAX = ["R2", "R", "NSE", "KGE", "VAF", "WI", "A10","CCC"]  # higher is better
 MIN_RUNS_STATS = 3                # minimum runs per model for ANOVA/Tukey
 SAVE_FIG = True
-SHOW_FIG = True
+SHOW_FIG = False
 PALETTE = "mako"
 
-MODEL_LABELS = {"tabicl": "TabICL", "xgb": "XGBoost", "elasticnet": "ElasticNet", "svr":"SVR"}
 MODEL_LABELS = {"tabicl": "TabICL", "xgb": "XGBoost", "elasticnet": "ElasticNet",
-                "svr": "SVR", "knn": "KNN", "dummy": "Dummy"}
+                "svr": "SVR", "knn": "KNN", "rf": "RF",
+                "extratrees": "ExtraTrees"}
 
 sns.set_context("paper", font_scale=1.5)
 sns.set_style("white")
@@ -102,6 +102,13 @@ def compute_metrics(y_true, y_pred):
     else:
         out["A10"] = np.nan
 
+    pos = np.abs(y_true) > 1e-8
+    if pos.any():
+        ratio = y_pred[pos] / y_true[pos]
+        out["A10"] = float(np.mean((ratio >= 0.9) & (ratio <= 1.1)))
+    else:
+        out["A10"] = np.nan
+        
     out["CCC"] = float(2*np.cov(y_true, y_pred, ddof=0)[0,1] /
                    (y_true.var() + y_pred.var() + (y_true.mean()-y_pred.mean())**2))
 
@@ -134,6 +141,9 @@ def load_json_data(folder):
                 d = json.load(f)
             if isinstance(d, list):          # tolerate the old list format
                 d = d[0]
+            if d.get("model") == "dummy":
+                continue
+                        
             y_true, y_pred = d["y_true"], d["y_pred"]
             m = compute_metrics(y_true, y_pred)
 
